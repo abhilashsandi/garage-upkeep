@@ -12,7 +12,7 @@ interface Ctx extends BaseContext {
 }
 const extend = (base: BaseContext): Omit<Ctx, keyof BaseContext> => ({
   async call<T>(path: string, init: { method?: string; body?: unknown; key?: string } = {}) {
-    const answer = await callBackend<T>(`${service}${path}`, { ...init, tenant: base.principal.tenant, headers: { 'x-garage-internal': secret, 'x-garage-sub': base.principal.sub, ...(init.key && { 'idempotency-key': init.key }) } });
+    const answer = await callBackend<T>(`${service}${path}`, { ...init, tenant: base.principal.tenant, trace: base.traceparent, headers: { 'x-garage-internal': secret, 'x-garage-sub': base.principal.sub, ...(init.key && { 'idempotency-key': init.key }) } });
     if (!answer.ok) {
       if (answer.status === 422 && answer.problems) return { problems: answer.problems } as T;
       throw new Error(answer.message);

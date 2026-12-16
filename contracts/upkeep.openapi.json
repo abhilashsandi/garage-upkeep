@@ -1,0 +1,529 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Upkeep service",
+    "version": "1.0.0",
+    "description": "The REST API of the upkeep team's service. Only the team's own subgraph calls it."
+  },
+  "servers": [
+    {
+      "url": "http://upkeep-service:5610"
+    }
+  ],
+  "paths": {
+    "/health": {
+      "get": {
+        "summary": "Is the service running?",
+        "responses": {
+          "200": {
+            "description": "Running",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "ok",
+                    "service"
+                  ],
+                  "properties": {
+                    "ok": {
+                      "type": "boolean"
+                    },
+                    "service": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/recalls": {
+      "get": {
+        "summary": "Safety recalls for a make, model and year (NHTSA, or the recorded answer)",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/internal"
+          },
+          {
+            "$ref": "#/components/parameters/tenant"
+          },
+          {
+            "name": "make",
+            "in": "query",
+            "required": false,
+            "description": "",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "model",
+            "in": "query",
+            "required": false,
+            "description": "",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "year",
+            "in": "query",
+            "required": false,
+            "description": "",
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "name": "first",
+            "in": "query",
+            "required": false,
+            "description": "",
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Recalls",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RecallAnswer"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Not reachable and nothing recorded",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Message"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/requests": {
+      "get": {
+        "summary": "The business's service requests, newest first",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/internal"
+          },
+          {
+            "$ref": "#/components/parameters/tenant"
+          },
+          {
+            "name": "status",
+            "in": "query",
+            "required": false,
+            "description": "",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "vehicleId",
+            "in": "query",
+            "required": false,
+            "description": "",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "requestedBy",
+            "in": "query",
+            "required": false,
+            "description": "Only the requests this person made.",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "first",
+            "in": "query",
+            "required": false,
+            "description": "",
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 50
+            }
+          },
+          {
+            "name": "after",
+            "in": "query",
+            "required": false,
+            "description": "",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "A page",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RequestPage"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "summary": "Ask for service, or book a day",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/internal"
+          },
+          {
+            "$ref": "#/components/parameters/tenant"
+          },
+          {
+            "$ref": "#/components/parameters/idempotencyKey"
+          },
+          {
+            "$ref": "#/components/parameters/sub"
+          }
+        ],
+        "responses": {
+          "201": {
+            "description": "Created",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RequestAnswer"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "What is wrong, field by field",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problems"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "The key was used with other values, or the first press is still running",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Message"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": false,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/NewRequest"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/requests/stats": {
+      "get": {
+        "summary": "How many requests there are in each status",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/internal"
+          },
+          {
+            "$ref": "#/components/parameters/tenant"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Counts",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Stats"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "parameters": {
+      "internal": {
+        "name": "x-garage-internal",
+        "in": "header",
+        "required": true,
+        "description": "The shared secret between this team's subgraph and its service. Without it every call is 401.",
+        "schema": {
+          "type": "string"
+        }
+      },
+      "tenant": {
+        "name": "x-garage-tenant",
+        "in": "header",
+        "required": true,
+        "description": "The business the call is for. It comes from the signed-in person's token, never from the app.",
+        "schema": {
+          "type": "string"
+        }
+      },
+      "sub": {
+        "name": "x-garage-sub",
+        "in": "header",
+        "required": false,
+        "description": "Who is asking, for rules about their own data.",
+        "schema": {
+          "type": "string"
+        }
+      },
+      "idempotencyKey": {
+        "name": "idempotency-key",
+        "in": "header",
+        "required": false,
+        "description": "The same key twice changes things once.",
+        "schema": {
+          "type": "string"
+        }
+      }
+    },
+    "schemas": {
+      "Problems": {
+        "type": "object",
+        "required": [
+          "problems"
+        ],
+        "properties": {
+          "problems": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "field",
+                "message"
+              ],
+              "properties": {
+                "field": {
+                  "type": "string"
+                },
+                "message": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        }
+      },
+      "Message": {
+        "type": "object",
+        "required": [
+          "message"
+        ],
+        "properties": {
+          "message": {
+            "type": "string"
+          }
+        }
+      },
+      "ServiceRequest": {
+        "type": "object",
+        "required": [
+          "id",
+          "tenant",
+          "vehicleId",
+          "title",
+          "notes",
+          "status",
+          "requestedOn",
+          "requestedBy",
+          "estimatedDays"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "tenant": {
+            "type": "string"
+          },
+          "vehicleId": {
+            "type": "string"
+          },
+          "title": {
+            "type": "string"
+          },
+          "notes": {
+            "type": "string"
+          },
+          "status": {
+            "enum": [
+              "requested",
+              "scheduled",
+              "done"
+            ]
+          },
+          "requestedOn": {
+            "type": "string",
+            "description": "A day, as 2026-12-21."
+          },
+          "requestedBy": {
+            "type": "string"
+          },
+          "estimatedDays": {
+            "type": "integer"
+          },
+          "preferredDay": {
+            "type": "string"
+          },
+          "scheduledFor": {
+            "type": "string",
+            "description": "The day a booking was made for."
+          }
+        }
+      },
+      "Recall": {
+        "type": "object",
+        "required": [
+          "id",
+          "title",
+          "component",
+          "reportedOn",
+          "summary"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "title": {
+            "type": "string"
+          },
+          "component": {
+            "type": "string"
+          },
+          "reportedOn": {
+            "type": "string"
+          },
+          "summary": {
+            "type": "string"
+          }
+        }
+      },
+      "RequestPage": {
+        "type": "object",
+        "required": [
+          "rows",
+          "next"
+        ],
+        "properties": {
+          "rows": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ServiceRequest"
+            }
+          },
+          "next": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        }
+      },
+      "RecallAnswer": {
+        "type": "object",
+        "required": [
+          "rows",
+          "recorded"
+        ],
+        "properties": {
+          "rows": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Recall"
+            }
+          },
+          "recorded": {
+            "type": "boolean"
+          }
+        }
+      },
+      "Stats": {
+        "type": "object",
+        "required": [
+          "rows"
+        ],
+        "properties": {
+          "rows": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "label",
+                "count"
+              ],
+              "properties": {
+                "label": {
+                  "type": "string"
+                },
+                "count": {
+                  "type": "integer"
+                }
+              }
+            }
+          }
+        }
+      },
+      "NewRequest": {
+        "type": "object",
+        "properties": {
+          "vehicleId": {
+            "type": "string"
+          },
+          "title": {
+            "type": "string"
+          },
+          "notes": {
+            "type": "string"
+          },
+          "preferredDay": {
+            "type": "string"
+          },
+          "booking": {
+            "type": "boolean",
+            "description": "True for an online booking: the day is required, a weekday from tomorrow to 60 days ahead, at most three a day."
+          }
+        }
+      },
+      "RequestAnswer": {
+        "type": "object",
+        "required": [
+          "request"
+        ],
+        "properties": {
+          "request": {
+            "$ref": "#/components/schemas/ServiceRequest"
+          }
+        }
+      }
+    }
+  }
+}

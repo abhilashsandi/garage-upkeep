@@ -86,7 +86,8 @@
           "help": "Open the vehicle's page and use Ask for service to fill this in.",
           "value": {
             "$bindState": "/form/vehicleId"
-          }
+          },
+          "placeholder": "Copy it from the vehicle's page"
         }
       },
       "title": {
@@ -129,7 +130,8 @@
           "value": {
             "$bindState": "/form/notes"
           },
-          "maxLength": 500
+          "maxLength": 500,
+          "placeholder": "Anything the shop should know"
         }
       },
       "day": {

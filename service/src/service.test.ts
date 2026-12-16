@@ -1,4 +1,6 @@
+import { readFileSync } from 'node:fs';
 import type { Server } from 'node:http';
+import { checkAnswer, compareRoutes, type OpenApi } from '@garage/subgraph-kit';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 
 // These tests use their own table in the team's own database and never call an outside service.
@@ -141,3 +143,35 @@ describe('recalls', () => {
     expect(Array.isArray(body.rows)).toBe(true);
   });
 });
+
+describe('the contract in contracts/upkeep.openapi.json', () => {
+  const contract = JSON.parse(readFileSync('contracts/upkeep.openapi.json', 'utf8')) as OpenApi;
+
+  it('lists exactly the routes the service has', async () => {
+    const { app } = await import('./server.js');
+    expect(compareRoutes(app, contract)).toEqual([]);
+  });
+
+  it('describes every answer the service gives, field by field', async () => {
+    const key = `contract-${Date.now()}`;
+    const first = { method: 'POST', tenant: 'contract-test', key, body: { vehicleId: 'v1', title: 'Contract check' } };
+    const cases: [string, string, string, number, Record<string, unknown>?][] = [
+      ['GET', '/health', '/health', 200],
+      ['POST', '/requests', '/requests', 201, first],
+      ['POST', '/requests', '/requests', 409, { ...first, body: { vehicleId: 'v1', title: 'Another thing' } }],
+      ['POST', '/requests', '/requests', 422, { method: 'POST', tenant: 'contract-test', body: { vehicleId: '', title: 'x' } }],
+      ['POST', '/requests', '/requests', 201, { method: 'POST', tenant: 'contract-test', body: { vehicleId: 'v1', title: 'A booking', booking: true, preferredDay: weekday(9) } }],
+      ['GET', '/requests?first=5', '/requests', 200, { tenant: 'contract-test' }],
+      ['GET', '/requests/stats', '/requests/stats', 200, { tenant: 'contract-test' }],
+      ['GET', '/recalls?make=FORD&model=F-150&year=2013&first=3', '/recalls', 200],
+    ];
+    const wrong: string[] = [];
+    for (const [method, url, template, status, init] of cases) {
+      const response = await call(url, { method, ...init } as never);
+      expect(response.status, `${method} ${url}`).toBe(status);
+      wrong.push(...checkAnswer(contract, method, template, status, await response.json()));
+    }
+    expect(wrong).toEqual([]);
+  });
+});
+
