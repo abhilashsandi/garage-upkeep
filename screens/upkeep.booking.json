@@ -1,0 +1,149 @@
+{
+  "id": "upkeep.booking",
+  "title": "Book a service day",
+  "permission": "upkeep:request",
+  "params": {
+    "vehicleId": {
+      "type": "id"
+    }
+  },
+  "actions": {
+    "book": {
+      "mutation": "mutation ($input: ServiceRequestInput!) { requestService(input: $input) { request { id } problems { field message } } }",
+      "permission": "upkeep:request",
+      "offline": true,
+      "then": {
+        "navigate": {
+          "screen": "upkeep.list"
+        },
+        "message": "Service day booked"
+      },
+      "check": {
+        "query": "query ($id: ID!) { vehicle(id: $id) { id } }",
+        "variables": {
+          "id": "vehicleId"
+        },
+        "message": "That vehicle is not one of your business's."
+      }
+    }
+  },
+  "layout": {
+    "root": "page",
+    "state": {
+      "form": {
+        "vehicleId": {
+          "$state": "/params/vehicleId"
+        },
+        "title": "",
+        "notes": "",
+        "preferredDay": "",
+        "booking": true
+      }
+    },
+    "elements": {
+      "page": {
+        "type": "Stack",
+        "props": {
+          "gap": "lg"
+        },
+        "children": [
+          "head",
+          "form"
+        ]
+      },
+      "head": {
+        "type": "Heading",
+        "props": {
+          "text": "Book a service day",
+          "subtitle": "Pick a weekday in the next 60 days. We keep three bookings a day."
+        }
+      },
+      "form": {
+        "type": "Form",
+        "props": {
+          "submitLabel": "Book this day"
+        },
+        "children": [
+          "vehicle",
+          "title",
+          "notes",
+          "day"
+        ],
+        "on": {
+          "submit": {
+            "action": "submit",
+            "params": {
+              "name": "book"
+            }
+          }
+        }
+      },
+      "vehicle": {
+        "type": "TextField",
+        "props": {
+          "name": "vehicleId",
+          "label": "Vehicle id",
+          "help": "Open the vehicle's page and use Ask for service to fill this in.",
+          "value": {
+            "$bindState": "/form/vehicleId"
+          }
+        }
+      },
+      "title": {
+        "type": "Select",
+        "props": {
+          "name": "title",
+          "label": "What does it need?",
+          "value": {
+            "$bindState": "/form/title"
+          },
+          "options": [
+            {
+              "value": "",
+              "label": "Choose…"
+            },
+            {
+              "value": "Oil change",
+              "label": "Oil change"
+            },
+            {
+              "value": "Tires",
+              "label": "Tires"
+            },
+            {
+              "value": "Brakes",
+              "label": "Brakes"
+            },
+            {
+              "value": "Something else",
+              "label": "Something else"
+            }
+          ]
+        }
+      },
+      "notes": {
+        "type": "TextArea",
+        "props": {
+          "name": "notes",
+          "label": "Notes (optional)",
+          "value": {
+            "$bindState": "/form/notes"
+          },
+          "maxLength": 500
+        }
+      },
+      "day": {
+        "type": "DateField",
+        "props": {
+          "name": "preferredDay",
+          "label": "Day",
+          "help": "Monday to Friday, from tomorrow.",
+          "value": {
+            "$bindState": "/form/preferredDay"
+          }
+        }
+      }
+    }
+  },
+  "flag": "upkeep-online-booking"
+}

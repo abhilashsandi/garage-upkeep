@@ -18,6 +18,8 @@ type ServiceRequest {
   requestedOn: String!
   vehicleId: ID!
   estimatedDays: Int
+  "The day a booking was made for, as 2026-12-21. Empty for a request that is not a booking."
+  scheduledFor: String
 }
 
 type RequestPage {
@@ -50,6 +52,8 @@ input ServiceRequestInput {
   title: String!
   notes: String
   preferredDay: String
+  "True for an online booking: the day is required and must be free."
+  booking: Boolean
 }
 
 type ServiceRequestResult {

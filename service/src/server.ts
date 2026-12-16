@@ -2,13 +2,29 @@ import express from 'express';
 import { createHash, randomUUID } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { addRequest, claimKey, finishKey, listRequests, migrate, releaseKey, statsFor, type ServiceRequest } from './db.js';
+import { addRequest, bookedOn, claimKey, finishKey, listRequests, migrate, releaseKey, statsFor, type ServiceRequest } from './db.js';
 
 const port = Number(process.env.PORT ?? 5610);
 const secret = process.env.INTERNAL_SECRET ?? 'local-internal-secret';
 const recorded = JSON.parse(readFileSync(join(process.cwd(), 'service', 'fixtures', 'recalls.json'), 'utf8')) as Record<string, Recall[]>;
 
 interface Recall { id: string; title: string; component: string; reportedOn: string; summary: string }
+const MAX_PER_DAY = 3;
+const DAYS_AHEAD = 60;
+/** What is wrong with a booking day, in words for the person, or nothing. Weekdays only, tomorrow to 60 days away, three a day. */
+export async function dayProblem(tenantId: string, day: string, today = new Date()): Promise<string | undefined> {
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(day)) return 'Pick the day you want.';
+  const date = new Date(`${day}T00:00:00Z`);
+  if (Number.isNaN(date.getTime()) || date.toISOString().slice(0, 10) !== day) return 'That is not a real date.';
+  const start = Date.UTC(today.getUTCFullYear(), today.getUTCMonth(), today.getUTCDate());
+  const away = Math.round((date.getTime() - start) / 86_400_000);
+  if (away < 1) return 'Pick a day from tomorrow on.';
+  if (away > DAYS_AHEAD) return `We book up to ${DAYS_AHEAD} days ahead.`;
+  if ([0, 6].includes(date.getUTCDay())) return 'We book Monday to Friday.';
+  if ((await bookedOn(tenantId, day)) >= MAX_PER_DAY) return 'That day is full. Pick another.';
+  return undefined;
+}
+
 const cache = new Map<string, { at: number; rows: Recall[]; recorded: boolean }>();
 const DAY = 86_400_000;
 
@@ -77,15 +93,20 @@ app.post('/requests', wrap(async (req, res) => {
     if (claim === 'busy') return void res.status(409).json({ message: 'The first press is still being handled.' });
     if (claim !== 'claimed') return void res.status(claim.status).json(claim.body);
   }
-  const { vehicleId = '', title = '', notes = '' } = req.body as { vehicleId?: string; title?: string; notes?: string };
+  const { vehicleId = '', title = '', notes = '', preferredDay = '', booking = false } = req.body as { vehicleId?: string; title?: string; notes?: string; preferredDay?: string; booking?: boolean };
   const problems: { field: string; message: string }[] = [];
   if (!/^[A-Za-z0-9_-]{1,64}$/.test(String(vehicleId))) problems.push({ field: 'vehicleId', message: 'Choose the vehicle this is for.' });
   if (String(title).trim().length < 2) problems.push({ field: 'title', message: 'Say what needs doing, in a few words.' });
   if (String(notes).length > 500) problems.push({ field: 'notes', message: 'Keep the notes under 500 characters.' });
+  const day = String(preferredDay ?? '').trim();
+  if (booking === true) {
+    const why = await dayProblem(tenant(req), day);
+    if (why) problems.push({ field: 'preferredDay', message: why });
+  } else if (day && !/^\d{4}-\d{2}-\d{2}$/.test(day)) problems.push({ field: 'preferredDay', message: 'Use a date such as 2026-12-21.' });
   let out: { status: number; body: unknown };
   if (problems.length > 0) out = { status: 422, body: { problems } };
   else {
-    const request: ServiceRequest = { id: `r${randomUUID().slice(0, 6)}`, tenant: tenant(req), vehicleId: String(vehicleId), title: String(title).trim(), notes: String(notes), status: 'requested', requestedOn: new Date().toISOString().slice(0, 10), requestedBy: req.header('x-garage-sub') ?? '', estimatedDays: 2 };
+    const request: ServiceRequest = { id: `r${randomUUID().slice(0, 6)}`, tenant: tenant(req), vehicleId: String(vehicleId), title: String(title).trim(), notes: String(notes), status: booking === true ? 'scheduled' : 'requested', ...(day && { preferredDay: day }), ...(booking === true && { scheduledFor: day }), requestedOn: new Date().toISOString().slice(0, 10), requestedBy: req.header('x-garage-sub') ?? '', estimatedDays: 2 };
     try {
       await addRequest(request);
     } catch (error) {

@@ -13,7 +13,7 @@ const raw = new DynamoDBClient({
 });
 export const db = DynamoDBDocumentClient.from(raw, { marshallOptions: { removeUndefinedValues: true } });
 
-export interface ServiceRequest { id: string; tenant: string; vehicleId: string; title: string; notes: string; status: 'requested' | 'scheduled' | 'done'; requestedOn: string; requestedBy: string; estimatedDays: number }
+export interface ServiceRequest { id: string; tenant: string; vehicleId: string; title: string; notes: string; status: 'requested' | 'scheduled' | 'done'; requestedOn: string; requestedBy: string; estimatedDays: number; preferredDay?: string; scheduledFor?: string }
 
 const pk = (tenant: string) => `T#${tenant}`;
 const SEED: ServiceRequest[] = [
@@ -67,6 +67,11 @@ export async function listRequests(tenant: string, o: { status: string; vehicleI
     .map(strip)
     .filter((r) => (!o.status || r.status === o.status) && (!o.vehicleId || r.vehicleId === o.vehicleId) && (!o.requestedBy || r.requestedBy === o.requestedBy));
   return { rows: rows.slice(o.after, o.after + o.first), next: o.after + o.first < rows.length ? String(o.after + o.first) : null };
+}
+
+/** How many bookings a business already has on one day. */
+export async function bookedOn(tenant: string, day: string): Promise<number> {
+  return (await allOf(tenant)).filter((i) => i.scheduledFor === day).length;
 }
 
 export async function statsFor(tenant: string): Promise<{ label: string; count: number }[]> {

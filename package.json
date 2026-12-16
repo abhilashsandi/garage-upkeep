@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "build": "tsc -p tsconfig.json",
-    "check": "tsc -p tsconfig.json --noEmit && garage check",
+    "check": "tsc -p tsconfig.json --noEmit && garage lint && garage check",
     "test": "vitest run",
     "publish:local": "garage publish",
     "platform:update": "node ../garage-platform/scripts/pack.mjs upkeep",

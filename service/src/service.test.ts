@@ -89,6 +89,50 @@ describe('service requests', () => {
   });
 });
 
+/** A date this many days away or the first weekday after it, as 2026-12-21. */
+const weekday = (daysAway: number, want: 'weekday' | 'saturday' = 'weekday') => {
+  const d = new Date();
+  d.setUTCDate(d.getUTCDate() + daysAway);
+  while (want === 'weekday' ? [0, 6].includes(d.getUTCDay()) : d.getUTCDay() !== 6) d.setUTCDate(d.getUTCDate() + 1);
+  return d.toISOString().slice(0, 10);
+};
+
+describe('booking a service day', () => {
+  const book = (tenant: string, day: string, title = 'Oil change') => call('/requests', { method: 'POST', tenant, body: { vehicleId: 'v1', title, preferredDay: day, booking: true } });
+  const problemOf = async (response: Response) => JSON.stringify(await response.json());
+
+  it('books a weekday in the next 60 days, and the request is scheduled for that day', async () => {
+    const day = weekday(3);
+    const response = await book('book-a', day);
+    expect(response.status).toBe(201);
+    const { request } = (await response.json()) as { request: { status: string; scheduledFor: string } };
+    expect(request).toMatchObject({ status: 'scheduled', scheduledFor: day });
+  });
+
+  it('refuses today, a weekend, a day too far away, a date that does not exist, and no day at all', async () => {
+    expect(await problemOf(await book('book-b', new Date().toISOString().slice(0, 10)))).toContain('from tomorrow');
+    expect(await problemOf(await book('book-b', weekday(3, 'saturday')))).toContain('Monday to Friday');
+    expect(await problemOf(await book('book-b', weekday(80)))).toContain('60 days');
+    expect(await problemOf(await book('book-b', '2026-02-31'))).toContain('not a real date');
+    expect(await problemOf(await book('book-b', ''))).toContain('Pick the day');
+  });
+
+  it('keeps three bookings a day, and says the day is full', async () => {
+    const day = weekday(5);
+    for (const title of ['One', 'Two', 'Three']) expect((await book('book-c', day, title)).status).toBe(201);
+    const fourth = await book('book-c', day, 'Four');
+    expect(fourth.status).toBe(422);
+    expect(await problemOf(fourth)).toContain('That day is full');
+    // Another business has its own days.
+    expect((await book('book-d', day, 'Other business')).status).toBe(201);
+  });
+
+  it('is not a booking when the request says nothing about booking: no day is needed', async () => {
+    const response = await call('/requests', { method: 'POST', tenant: 'book-e', body: { vehicleId: 'v1', title: 'Just a request' } });
+    expect(((await response.json()) as { request: { status: string } }).request.status).toBe('requested');
+  });
+});
+
 describe('recalls', () => {
   it('uses the recorded answer when the outside service is switched off, and says so', async () => {
     const response = await call('/recalls?make=FORD&model=F-150&year=2013&first=3');

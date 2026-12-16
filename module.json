@@ -4,7 +4,8 @@
   "screens": [
     "upkeep.list",
     "upkeep.recalls",
-    "upkeep.request"
+    "upkeep.request",
+    "upkeep.booking"
   ],
   "nav": [
     {
@@ -16,6 +17,11 @@
       "label": "Recalls",
       "screen": "upkeep.recalls",
       "permission": "upkeep:read"
+    },
+    {
+      "label": "Book a day",
+      "screen": "upkeep.booking",
+      "permission": "upkeep:request"
     }
   ],
   "subgraph": "upkeep",
