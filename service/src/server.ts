@@ -64,8 +64,8 @@ app.get('/recalls', async (req, res) => {
   }
 });
 app.get('/requests', wrap(async (req, res) => {
-  const { status = '', vehicleId = '', first = '20', after = '0' } = req.query as Record<string, string>;
-  res.json(await listRequests(tenant(req), { status, vehicleId, first: Math.max(1, Math.min(Number(first) || 20, 50)), after: Math.max(0, Number(after) || 0) }));
+  const { status = '', vehicleId = '', requestedBy = '', first = '20', after = '0' } = req.query as Record<string, string>;
+  res.json(await listRequests(tenant(req), { status, vehicleId, requestedBy, first: Math.max(1, Math.min(Number(first) || 20, 50)), after: Math.max(0, Number(after) || 0) }));
 }));
 app.get('/requests/stats', wrap(async (req, res) => res.json({ rows: await statsFor(tenant(req)) })));
 app.post('/requests', wrap(async (req, res) => {

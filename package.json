@@ -6,7 +6,7 @@
   "scripts": {
     "build": "tsc -p tsconfig.json",
     "check": "tsc -p tsconfig.json --noEmit && garage check",
-    "test": "vitest run --passWithNoTests",
+    "test": "vitest run",
     "publish:local": "garage publish",
     "platform:update": "node ../garage-platform/scripts/pack.mjs upkeep",
     "page:new": "node scripts/page-new.mjs",

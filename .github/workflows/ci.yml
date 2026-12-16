@@ -10,6 +10,11 @@ jobs:
   check:
     runs-on: ubuntu-latest
     timeout-minutes: 15
+    # This team's own database, as in docker compose, for the service tests.
+    services:
+      db:
+        image: amazon/dynamodb-local:3.3.2
+        ports: ['5620:8000']
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v7
@@ -19,3 +24,7 @@ jobs:
         run: npm run check
       # With a running platform, `npx garage check --remote` also checks every query against the live graph,
       # and `npx garage publish` publishes. The platform's own CI runs the whole stack with this repo.
+      - name: Service tests (own database, no outside calls)
+        run: npm test
+        env:
+          NHTSA_OFFLINE: '1'

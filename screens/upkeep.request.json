@@ -17,6 +17,13 @@
           "screen": "upkeep.list"
         },
         "message": "Service requested"
+      },
+      "check": {
+        "query": "query ($id: ID!) { vehicle(id: $id) { id } }",
+        "variables": {
+          "id": "vehicleId"
+        },
+        "message": "That vehicle is not one of your business's."
       }
     }
   },
@@ -92,7 +99,7 @@
           "options": [
             {
               "value": "",
-              "label": "Choose\u2026"
+              "label": "Choose…"
             },
             {
               "value": "Oil change",

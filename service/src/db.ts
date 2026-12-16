@@ -61,11 +61,11 @@ async function allOf(tenant: string) {
 }
 
 /** Newest first. */
-export async function listRequests(tenant: string, o: { status: string; vehicleId: string; first: number; after: number }) {
+export async function listRequests(tenant: string, o: { status: string; vehicleId: string; requestedBy?: string; first: number; after: number }) {
   const rows = (await allOf(tenant))
     .sort((a, b) => String(b.requestedOn).localeCompare(String(a.requestedOn)) || (b.seq as number) - (a.seq as number))
     .map(strip)
-    .filter((r) => (!o.status || r.status === o.status) && (!o.vehicleId || r.vehicleId === o.vehicleId));
+    .filter((r) => (!o.status || r.status === o.status) && (!o.vehicleId || r.vehicleId === o.vehicleId) && (!o.requestedBy || r.requestedBy === o.requestedBy));
   return { rows: rows.slice(o.after, o.after + o.first), next: o.after + o.first < rows.length ? String(o.after + o.first) : null };
 }
 
