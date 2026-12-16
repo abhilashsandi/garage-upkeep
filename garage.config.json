@@ -1,0 +1,13 @@
+{
+  "team": "team-upkeep",
+  "modules": [
+    "module.json"
+  ],
+  "screens": "screens",
+  "graph": {
+    "name": "upkeep",
+    "schema": "graph/schema.graphql",
+    "url": "http://upkeep-graph:5600/graphql"
+  },
+  "components": "components/components.json"
+}

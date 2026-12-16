@@ -1,0 +1,26 @@
+{
+  "id": "upkeep",
+  "owner": "team-upkeep",
+  "screens": [
+    "upkeep.list",
+    "upkeep.recalls",
+    "upkeep.request"
+  ],
+  "nav": [
+    {
+      "label": "Upkeep",
+      "screen": "upkeep.list",
+      "permission": "upkeep:read"
+    },
+    {
+      "label": "Recalls",
+      "screen": "upkeep.recalls",
+      "permission": "upkeep:read"
+    }
+  ],
+  "subgraph": "upkeep",
+  "flags": [
+    "upkeep-online-booking",
+    "upkeep-insights"
+  ]
+}

@@ -1,0 +1,55 @@
+name: garage
+
+services:
+  # This team's own DynamoDB (DynamoDB Local), apart from the platform's registry. Only this team's service uses it.
+  upkeep-db:
+    restart: unless-stopped
+    image: amazon/dynamodb-local:3.3.2
+    user: root
+    working_dir: /home/dynamodblocal
+    command: -Xmx256m -jar DynamoDBLocal.jar -sharedDb -dbPath ./data
+    volumes: [upkeep-db-data:/home/dynamodblocal/data]
+    ports: ["127.0.0.1:5620:8000"]
+    networks: [upkeep-private]
+
+  upkeep-service:
+    restart: unless-stopped
+    build: { context: ., secrets: [upkeep_ca] }
+    image: garage-upkeep
+    command: node dist/service/src/server.js
+    environment: { PORT: "5610", INTERNAL_SECRET: "${INTERNAL_SECRET:-local-internal-secret}", NHTSA_OFFLINE: "${NHTSA_OFFLINE:-0}", NHTSA_DOWN: "${NHTSA_DOWN:-0}", DYNAMO_ENDPOINT: "http://upkeep-db:8000", AWS_REGION: us-east-1 }
+    ports: ["127.0.0.1:5610:5610"]
+    networks: [upkeep-private]
+    depends_on: { upkeep-db: { condition: service_started } }
+    healthcheck: { test: "wget -qO /dev/null http://127.0.0.1:5610/health", interval: 4s, start_period: 10s }
+
+  upkeep-graph:
+    restart: unless-stopped
+    image: garage-upkeep
+    pull_policy: never
+    command: node dist/graph/src/server.js
+    environment: { PORT: "5600", IDENTITY_JWKS_URL: "http://identity:5430/jwks.json", UPKEEP_SERVICE_URL: "http://upkeep-service:5610", INTERNAL_SECRET: "${INTERNAL_SECRET:-local-internal-secret}" }
+    ports: ["127.0.0.1:5600:5600"]
+    networks: [default, upkeep-private]
+    depends_on: { upkeep-service: { condition: service_healthy } }
+    healthcheck: { test: "wget -qO /dev/null http://127.0.0.1:5600/health", interval: 4s, start_period: 10s }
+
+  # Publishes this team's schema, module files and screens to the registry. It retries until the platform
+  # is up and the other teams' schemas are in, because a screen may use a field another team owns.
+  upkeep-publish:
+    image: garage-upkeep
+    pull_policy: never
+    command: sh -c 'for i in $$(seq 1 40); do npx garage publish && exit 0; sleep 4; done; exit 1'
+    environment: { GARAGE_SCREENS_URL: "http://screens:5410", GARAGE_IDENTITY_URL: "http://identity:5430", GARAGE_TEAM_SECRET: "${TEAM_SECRET:-local-team-secret}" }
+    depends_on: { upkeep-graph: { condition: service_healthy } }
+    restart: "no"
+
+volumes:
+  upkeep-db-data:
+
+networks:
+  upkeep-private:
+
+secrets:
+  upkeep_ca:
+    file: ${NODE_EXTRA_CA_CERTS:-../garage-platform/docker/no-extra-ca}

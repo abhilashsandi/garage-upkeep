@@ -1,0 +1,141 @@
+{
+  "id": "upkeep.request",
+  "title": "Ask for service",
+  "permission": "upkeep:request",
+  "params": {
+    "vehicleId": {
+      "type": "id"
+    }
+  },
+  "actions": {
+    "request": {
+      "mutation": "mutation ($input: ServiceRequestInput!) { requestService(input: $input) { request { id } problems { field message } } }",
+      "permission": "upkeep:request",
+      "offline": true,
+      "then": {
+        "navigate": {
+          "screen": "upkeep.list"
+        },
+        "message": "Service requested"
+      }
+    }
+  },
+  "layout": {
+    "root": "page",
+    "state": {
+      "form": {
+        "vehicleId": {
+          "$state": "/params/vehicleId"
+        },
+        "title": "",
+        "notes": "",
+        "preferredDay": ""
+      }
+    },
+    "elements": {
+      "page": {
+        "type": "Stack",
+        "props": {
+          "gap": "lg"
+        },
+        "children": [
+          "head",
+          "form"
+        ]
+      },
+      "head": {
+        "type": "Heading",
+        "props": {
+          "text": "Ask for service",
+          "subtitle": "Tell us what the vehicle needs."
+        }
+      },
+      "form": {
+        "type": "Form",
+        "props": {
+          "submitLabel": "Send request"
+        },
+        "children": [
+          "vehicle",
+          "title",
+          "notes",
+          "day"
+        ],
+        "on": {
+          "submit": {
+            "action": "submit",
+            "params": {
+              "name": "request"
+            }
+          }
+        }
+      },
+      "vehicle": {
+        "type": "TextField",
+        "props": {
+          "name": "vehicleId",
+          "label": "Vehicle id",
+          "help": "Open the vehicle's page and use Ask for service to fill this in.",
+          "value": {
+            "$bindState": "/form/vehicleId"
+          }
+        }
+      },
+      "title": {
+        "type": "Select",
+        "props": {
+          "name": "title",
+          "label": "What does it need?",
+          "value": {
+            "$bindState": "/form/title"
+          },
+          "options": [
+            {
+              "value": "",
+              "label": "Choose\u2026"
+            },
+            {
+              "value": "Oil change",
+              "label": "Oil change"
+            },
+            {
+              "value": "Tires",
+              "label": "Tires"
+            },
+            {
+              "value": "Brakes",
+              "label": "Brakes"
+            },
+            {
+              "value": "Something else",
+              "label": "Something else"
+            }
+          ]
+        }
+      },
+      "notes": {
+        "type": "TextArea",
+        "props": {
+          "name": "notes",
+          "label": "Notes (optional)",
+          "value": {
+            "$bindState": "/form/notes"
+          },
+          "maxLength": 500
+        }
+      },
+      "day": {
+        "type": "DateField",
+        "props": {
+          "name": "preferredDay",
+          "label": "Preferred day",
+          "help": "Online booking is new. We will try to fit it.",
+          "value": {
+            "$bindState": "/form/preferredDay"
+          }
+        },
+        "flag": "upkeep-online-booking"
+      }
+    }
+  }
+}

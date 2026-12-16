@@ -1,0 +1,129 @@
+{
+  "id": "upkeep.list",
+  "title": "Upkeep",
+  "permission": "upkeep:read",
+  "params": {
+    "status": {
+      "type": "choice",
+      "choices": [
+        "requested",
+        "scheduled",
+        "done"
+      ]
+    },
+    "after": {
+      "type": "text"
+    }
+  },
+  "query": "query ($status: String, $after: String) { serviceRequests(status: $status, first: 20, after: $after) { rows { id title status requestedOn vehicleId } next } requestStats { label count } }",
+  "layout": {
+    "root": "page",
+    "elements": {
+      "page": {
+        "type": "Stack",
+        "props": {
+          "gap": "lg"
+        },
+        "children": [
+          "head",
+          "insights",
+          "empty",
+          "table",
+          "pager"
+        ]
+      },
+      "head": {
+        "type": "Stack",
+        "props": {
+          "direction": "horizontal",
+          "gap": "md"
+        },
+        "children": [
+          "title",
+          "ask"
+        ]
+      },
+      "title": {
+        "type": "Heading",
+        "props": {
+          "text": "Upkeep",
+          "subtitle": "Service requests for your vehicles."
+        }
+      },
+      "ask": {
+        "type": "Link",
+        "props": {
+          "label": "Ask for service",
+          "screen": "upkeep.request"
+        },
+        "requires": "upkeep:request"
+      },
+      "insights": {
+        "type": "Chart",
+        "props": {
+          "title": "Requests by status",
+          "rows": {
+            "$state": "/requestStats"
+          },
+          "label": "label",
+          "value": "count"
+        },
+        "flag": "upkeep-insights"
+      },
+      "empty": {
+        "type": "EmptyState",
+        "props": {
+          "title": "No service requests",
+          "message": "Ask for service from a vehicle's page."
+        },
+        "visible": {
+          "$state": "/serviceRequests/rows",
+          "empty": true
+        }
+      },
+      "table": {
+        "type": "DataTable",
+        "props": {
+          "rows": {
+            "$state": "/serviceRequests/rows"
+          },
+          "columns": [
+            {
+              "field": "title",
+              "label": "What"
+            },
+            {
+              "field": "status",
+              "label": "Status"
+            },
+            {
+              "field": "requestedOn",
+              "label": "Asked on",
+              "format": "date"
+            }
+          ],
+          "open": {
+            "screen": "vehicles.detail",
+            "idField": "vehicleId",
+            "param": "id"
+          }
+        },
+        "visible": {
+          "$state": "/serviceRequests/rows",
+          "empty": false
+        }
+      },
+      "pager": {
+        "type": "Pager",
+        "props": {
+          "next": {
+            "$state": "/serviceRequests/next"
+          }
+        },
+        "visible": {
+          "$state": "/serviceRequests/next"
+        }
+      }
+    }
+  }
+}

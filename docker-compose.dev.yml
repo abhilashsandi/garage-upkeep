@@ -1,0 +1,33 @@
+# Live changes: npm run docker:dev. Save a file and the service restarts; save a screen and it is published again.
+name: garage
+
+services:
+  upkeep-db:
+    extends: { file: docker-compose.yml, service: upkeep-db }
+  upkeep-service:
+    extends: { file: docker-compose.yml, service: upkeep-service }
+    command: npx tsx watch service/src/server.ts
+    environment: { NODE_ENV: development }
+    develop: { watch: [{ action: sync, path: ./service, target: /app/service }] }
+  upkeep-graph:
+    extends: { file: docker-compose.yml, service: upkeep-graph }
+    user: root
+    command: ["sh", "-c", "npx tsc -p tsconfig.json --watch --preserveWatchOutput & exec node --watch dist/graph/src/server.js"]
+    environment: { NODE_ENV: development, GARAGE_SCREENS_URL: "http://screens:5410", GARAGE_IDENTITY_URL: "http://identity:5430", GARAGE_TEAM_SECRET: "${TEAM_SECRET:-local-team-secret}" }
+    develop:
+      watch:
+        - { action: sync, path: ./graph/src, target: /app/graph/src }
+        - { action: sync+exec, path: ./graph/schema.graphql, target: /app/graph/schema.graphql, exec: { command: npx garage publish --live } }
+        - { action: sync+exec, path: ./screens, target: /app/screens, exec: { command: npx garage publish --live } }
+  upkeep-publish:
+    extends: { file: docker-compose.yml, service: upkeep-publish }
+
+volumes:
+  upkeep-db-data:
+
+networks:
+  upkeep-private:
+
+secrets:
+  upkeep_ca:
+    file: ${NODE_EXTRA_CA_CERTS:-../garage-platform/docker/no-extra-ca}

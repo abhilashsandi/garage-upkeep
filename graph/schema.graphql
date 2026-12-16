@@ -1,0 +1,68 @@
+extend schema @link(url: "https://specs.apollo.dev/federation/v2.5", import: ["@key", "@external", "@requires", "@shareable"])
+
+type Recall {
+  id: ID!
+  title: String!
+  component: String
+  summary: String
+  reportedOn: String
+  "True when the source could not be reached and a recorded real answer was used."
+  recorded: Boolean
+}
+
+type ServiceRequest {
+  id: ID!
+  title: String!
+  notes: String
+  status: String!
+  requestedOn: String!
+  vehicleId: ID!
+  estimatedDays: Int
+}
+
+type RequestPage {
+  rows: [ServiceRequest!]!
+  next: String
+}
+
+type StatusCount {
+  label: String!
+  count: Int!
+}
+
+type Problem @shareable {
+  field: String!
+  message: String!
+}
+
+"Another team's type: we add what we know about a vehicle."
+type Vehicle @key(fields: "id") {
+  id: ID!
+  make: String! @external
+  model: String! @external
+  year: Int! @external
+  recalls(first: Int!): [Recall!] @requires(fields: "make model year")
+  serviceRequests(first: Int!): [ServiceRequest!]
+}
+
+input ServiceRequestInput {
+  vehicleId: ID!
+  title: String!
+  notes: String
+  preferredDay: String
+}
+
+type ServiceRequestResult {
+  request: ServiceRequest
+  problems: [Problem!]!
+}
+
+type Query {
+  serviceRequests(status: String, first: Int!, after: String): RequestPage!
+  requestStats: [StatusCount!]!
+  recallsFor(make: String, model: String, year: Int, first: Int): [Recall!]
+}
+
+type Mutation {
+  requestService(input: ServiceRequestInput!): ServiceRequestResult!
+}

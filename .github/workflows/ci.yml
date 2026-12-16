@@ -1,0 +1,21 @@
+# Pull request checks for this team's slice: types, screens and the module file, against the platform's own checks.
+name: CI
+on:
+  pull_request:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with: { node-version: 26 }
+      - run: npm install --no-audit --no-fund
+      - name: Types, screens and the module file
+        run: npm run check
+      # With a running platform, `npx garage check --remote` also checks every query against the live graph,
+      # and `npx garage publish` publishes. The platform's own CI runs the whole stack with this repo.

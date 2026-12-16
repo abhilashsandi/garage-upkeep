@@ -1,0 +1,201 @@
+{
+  "ford|f-150|2013": [
+    {
+      "id": "19V075000",
+      "title": "Power train › automatic transmission › control module (tcm/pcm/tecm)",
+      "component": "POWER TRAIN:AUTOMATIC TRANSMISSION:CONTROL MODULE (TCM/PCM/TECM)",
+      "reportedOn": "2019-02-11",
+      "summary": "Ford Motor Company (Ford) is recalling certain 2011-2013 F-150 vehicles equipped with a 6-speed automatic transmission.  The transmission may unexpectedly downshift into first gear, regardless of vehicle speed."
+    },
+    {
+      "id": "19V433000",
+      "title": "Power train › automatic transmission",
+      "component": "POWER TRAIN:AUTOMATIC TRANSMISSION",
+      "reportedOn": "2019-06-10",
+      "summary": "Ford Motor Company (Ford) is recalling certain 2013 F-150 vehicles equipped with 5.0L or 6.2L gasoline engines, that previously had the powertrain control module (PCM) software reprogrammed under recall 19V-075.  The software used to reprogram the PCM did not have the necessary updates to prevent th"
+    },
+    {
+      "id": "16V345000",
+      "title": "Service brakes, hydraulic › fluid",
+      "component": "SERVICE BRAKES, HYDRAULIC:FLUID",
+      "reportedOn": "2016-05-24",
+      "summary": "Ford Motor Company (Ford) is recalling certain model year 2013-2014 F-150 vehicles manufactured August 1, 2013, to August 31, 2014 equipped with 3.5L engines.  The master cylinder rear cup seal may roll, resulting in brake fluid leakage from the primary reservoir into the brake booster."
+    }
+  ],
+  "tesla|model s|2017": [
+    {
+      "id": "22V037000",
+      "title": "Electrical system › adas › autonomous/self driving › software",
+      "component": "ELECTRICAL SYSTEM:ADAS:AUTONOMOUS/SELF DRIVING:SOFTWARE",
+      "reportedOn": "2022-01-27",
+      "summary": "Tesla, Inc. (Tesla) is recalling certain 2016-2022 Model S and Model X, 2017-2022 Model 3, and 2020-2022 Model Y vehicles.  The \"rolling stop\" functionality available as part of the Full Self-Driving (Beta) software may allow the vehicle to travel through an all-way stop intersection without first c"
+    },
+    {
+      "id": "21V035000",
+      "title": "Back over prevention › software",
+      "component": "BACK OVER PREVENTION:SOFTWARE",
+      "reportedOn": "2021-01-29",
+      "summary": "Tesla, Inc. (Tesla) is recalling certain 2012-2018 Tesla Model S and 2016-2018 Model X vehicles with a center display equipped with a NVIDIA Tegra 3 processor and an 8GB eMMC NAND flash memory device.  When the 8GB eMMC NAND flash memory device for the center display reaches lifetime wear, the eMMC "
+    },
+    {
+      "id": "21V00B000",
+      "title": "Latches/locks/linkages › hood › latch",
+      "component": "LATCHES/LOCKS/LINKAGES:HOOD:LATCH",
+      "reportedOn": "2021-12-21",
+      "summary": "Tesla, Inc. (Tesla) is recalling certain 2014-2021 Model S vehicles.  The front trunk latch assembly may be misaligned, preventing the secondary hood latch from engaging.  As such, these vehicles fail to comply with the requirements of Federal Motor Vehicle Safety Standard number 113, \"Hood Latch Sy"
+    },
+    {
+      "id": "21V846000",
+      "title": "Forward collision avoidance ›  sensing system ›  camera",
+      "component": "FORWARD COLLISION AVOIDANCE: SENSING SYSTEM: CAMERA",
+      "reportedOn": "2021-10-29",
+      "summary": "Tesla, Inc. (Tesla) is recalling certain 2017-2021 Model S, Model 3, Model X, and 2020-2021 Model Y vehicles operating software version 2021.36.5.2.  A communication error may cause false forward-collision warning (FCW) or unexpected activation of the automatic emergency brake (AEB) system."
+    },
+    {
+      "id": "22V818000",
+      "title": "Steering › electric power assist system",
+      "component": "STEERING:ELECTRIC POWER ASSIST SYSTEM",
+      "reportedOn": "2022-11-01",
+      "summary": "Tesla, Inc. (Tesla) is recalling certain 2017-2021 Model S and Model X vehicles.  The electronic power assist steering (EPAS) system may experience a loss of power steering assist when driving on rough roads or after hitting a pothole."
+    },
+    {
+      "id": "23V085000",
+      "title": "Steering › automated/adaptive steering",
+      "component": "STEERING:AUTOMATED/ADAPTIVE STEERING",
+      "reportedOn": "2023-02-15",
+      "summary": "Tesla, Inc. (Tesla) is recalling certain 2016-2023 Model S, Model X, 2017-2023 Model 3, and 2020-2023 Model Y vehicles equipped with Full Self-Driving Beta (FSD Beta) software or pending installation.  The FSD Beta system may allow the vehicle to act unsafe around intersections, such as traveling st"
+    }
+  ],
+  "honda|accord|2003": [
+    {
+      "id": "19V182000",
+      "title": "Air bags › frontal › driver side › inflator module",
+      "component": "AIR BAGS:FRONTAL:DRIVER SIDE:INFLATOR MODULE",
+      "reportedOn": "2019-03-06",
+      "summary": "Honda (American Honda Motor Co.) is recalling specific 2003 Acura 3.2CL, 2013-2016 ILX, 2013-2014 ILX Hybrid, 2003-2006 MDX, 2007-2016 RDX, 2002-2003 3.2TL, 2004-2006, and 2009-2014 TL, 2010-2013 ZDX and 2001-2007 and 2009 Honda Accord, 2001-2005 Civic, 2003-2005 Civic Hybrid, 2001-2005 Civic GX NGV"
+    },
+    {
+      "id": "19E068000",
+      "title": "Vehicle speed control › accelerator pedal",
+      "component": "VEHICLE SPEED CONTROL:ACCELERATOR PEDAL",
+      "reportedOn": "2019-10-10",
+      "summary": "Dorman Products, Inc.  (Dorman) is recalling certain Accelerator Pedal Assemblies part numbers 699-114 and 825-5029-1, sold as replacement parts for 2003-2006 Acura MDX, 2004-2008 Acura TL and TSX, 2003-2007 Honda Accord, 2005-2006 Honda CR-V, 2007-2011 Honda Element, 2005-2008 Honda Pilot and 2006-"
+    },
+    {
+      "id": "19V499000",
+      "title": "Air bags › frontal › driver side › inflator module",
+      "component": "AIR BAGS:FRONTAL:DRIVER SIDE:INFLATOR MODULE",
+      "reportedOn": "2019-06-27",
+      "summary": "Honda (American Honda Motor Co.) is recalling certain 2003 Acura 3.2CL, 2002-2003 3.2TL, 2003-2006 MDX, 2001-2007 Honda Accord, 2001-2005 Civic, 2003-2005 Civic Hybrid, 2001-2005 Civic GX NGV, 2002-2006 CR-V, 2003-2011 Element, 2002-2004 Odyssey, 2003-2008 Pilot and 2006 Ridgeline vehicles.  \r\n\r\nThe"
+    },
+    {
+      "id": "19V501000",
+      "title": "Air bags › frontal › passenger side › inflator module",
+      "component": "AIR BAGS:FRONTAL:PASSENGER SIDE:INFLATOR MODULE",
+      "reportedOn": "2019-06-27",
+      "summary": "Honda (American Honda Motor Co.) is recalling certain 2003-2006 Acura MDX, 2005-2012 RL, 2003-2007 Honda Accord, 2001-2005 Civic, 2003-2005 Civic Hybrid, 2001-2005 Civic GX NGV, 2002-2006 CR-V, 2003-2011 Element, 2007-2008 Fit, 2002-2004 Odyssey, 2003-2008 Pilot, and 2006-2014 Ridgeline vehicles. \r\n"
+    },
+    {
+      "id": "18V268000",
+      "title": "Air bags › frontal › passenger side › inflator module",
+      "component": "AIR BAGS:FRONTAL:PASSENGER SIDE:INFLATOR MODULE",
+      "reportedOn": "2018-04-26",
+      "summary": "Honda (American Honda Motor Co.) is recalling certain 2003-2012 Honda Accord and Pilot, 2010 Accord Crosstour, 2001-2011 Civic, 2002-2011 CR-V, 2003-2004, 2006-2008 and 2011 Element, 2007 and 2009-2013 Fit, 2010-2012 Insight, 2002-2004 Odyssey, and 2012 Ridgeline vehicles.  The front passenger air b"
+    },
+    {
+      "id": "17V220000",
+      "title": "Air bags › frontal › passenger side › inflator module",
+      "component": "AIR BAGS:FRONTAL:PASSENGER SIDE:INFLATOR MODULE",
+      "reportedOn": "2017-03-30",
+      "summary": "Honda (American Honda Motor Co.) is recalling certain 2003 Honda Accord Coupe vehicles, equipped with a four-cylinder engine.  If the passenger frontal air bag module has been replaced, such as after a crash necessitating frontal air bag deployment, the replacement air bag module may include a Takat"
+    }
+  ],
+  "ford|transit|2022": [
+    {
+      "id": "21V592000",
+      "title": "Seat belts › front › retractor",
+      "component": "SEAT BELTS:FRONT:RETRACTOR",
+      "reportedOn": "2021-07-30",
+      "summary": "Ford Motor Company (Ford) is recalling certain 2021-2022 Transit and 2021 Transit Connect vehicles.  The front passenger seat belt automatic locking retractor (ALR) may deactivate early, which can prevent the child restraint system from securing properly.  As such, these vehicles fail to comply with"
+    },
+    {
+      "id": "22V186000",
+      "title": "Back over prevention › software",
+      "component": "BACK OVER PREVENTION:SOFTWARE",
+      "reportedOn": "2022-03-25",
+      "summary": "Ford Motor Company (Ford) is recalling certain 2022 Transit vehicles.  The image processing module for the 360-degree camera system may not process the image from the rearview camera under certain rear loading vehicle conditions."
+    },
+    {
+      "id": "22V183000",
+      "title": "Back over prevention › display function",
+      "component": "BACK OVER PREVENTION:DISPLAY FUNCTION",
+      "reportedOn": "2022-03-25",
+      "summary": "Ford Motor Company (Ford) is recalling certain 2022 Transit vehicles.  The rearview camera supplied in the Rear Video Camera and Prep Kit will not function when installed by the final stage manufacturer (upfitter), resulting in a blank rearview image."
+    },
+    {
+      "id": "22V384000",
+      "title": "Equipment › other › labels",
+      "component": "EQUIPMENT:OTHER:LABELS",
+      "reportedOn": "2022-05-27",
+      "summary": "Ford Motor Company (Ford) is recalling certain 2022 F-Super Duty F-250, F-350, F-450, F-550, F600, and 2023 E-Series vehicles.  In addition, certain 2016 E-Series, 2017 and 2019 F-450, 2021 F-350, and 2021 Transit vehicles that received a reprinted label are also included in this recall.  The Safety"
+    },
+    {
+      "id": "22V415000",
+      "title": "Electrical system ›  instrument cluster/panel",
+      "component": "ELECTRICAL SYSTEM: INSTRUMENT CLUSTER/PANEL",
+      "reportedOn": "2022-06-11",
+      "summary": "Ford Motor Company (Ford) is recalling certain 2022 Transit vehicles.  The Instrument Panel Cluster may not properly illuminate telltales or gauges and the speedometer and tachometer pointers.  As such, these vehicles fail to comply with the requirements of Federal Motor Vehicle Safety Standard numb"
+    },
+    {
+      "id": "22V621000",
+      "title": "Back over prevention › display function",
+      "component": "BACK OVER PREVENTION:DISPLAY FUNCTION",
+      "reportedOn": "2022-08-12",
+      "summary": "Ford Motor Company (Ford) is recalling certain 2022 Transit vehicles equipped with a rearview camera.  These vehicles may have a missing audio control module (ACM), resulting in no rearview camera image while in reverse gear."
+    }
+  ],
+  "tesla|model 3|2021": [
+    {
+      "id": "22V037000",
+      "title": "Electrical system › adas › autonomous/self driving › software",
+      "component": "ELECTRICAL SYSTEM:ADAS:AUTONOMOUS/SELF DRIVING:SOFTWARE",
+      "reportedOn": "2022-01-27",
+      "summary": "Tesla, Inc. (Tesla) is recalling certain 2016-2022 Model S and Model X, 2017-2022 Model 3, and 2020-2022 Model Y vehicles.  The \"rolling stop\" functionality available as part of the Full Self-Driving (Beta) software may allow the vehicle to travel through an all-way stop intersection without first c"
+    },
+    {
+      "id": "21V834000",
+      "title": "Air bags › side/window › curtain",
+      "component": "AIR BAGS:SIDE/WINDOW:CURTAIN",
+      "reportedOn": "2021-10-25",
+      "summary": "Tesla, Inc. (Tesla) is recalling certain 2020-2021, 2023 Model 3 vehicles.  The left and/or right side curtain air bag may have been improperly secured to the roof rail, which could result in a twisted air bag.  As such, these vehicles fail to comply with the requirements of Federal Motor Vehicle Sa"
+    },
+    {
+      "id": "21V835000",
+      "title": "Suspension › critical fasteners",
+      "component": "SUSPENSION:CRITICAL FASTENERS",
+      "reportedOn": "2021-10-25",
+      "summary": "Tesla, Inc. (Tesla) is recalling certain 2020-2021 Model Y and 2019-2021 Model 3 vehicles.  The front suspension lateral link fasteners may loosen, allowing the lateral link to separate from the sub-frame."
+    },
+    {
+      "id": "22V045000",
+      "title": "Electrical system › software",
+      "component": "ELECTRICAL SYSTEM:SOFTWARE",
+      "reportedOn": "2022-02-01",
+      "summary": "Tesla, Inc. (Tesla) is recalling certain 2021-2022 Model S and Model X, 2017-2022 Model 3, and 2020-2022 Model Y vehicles.  The audible chime may not activate when the vehicle starts and the driver has not buckled their seat belt.  As such, these vehicles fail to comply with the requirements of Fede"
+    },
+    {
+      "id": "21V387000",
+      "title": "Service brakes, hydraulic › foundation components › disc › caliper",
+      "component": "SERVICE BRAKES, HYDRAULIC:FOUNDATION COMPONENTS:DISC:CALIPER",
+      "reportedOn": "2021-05-25",
+      "summary": "Tesla, Inc. (Tesla) is recalling certain 2019-2021 Model 3 and 2020-2021 Model Y vehicles.  The brake caliper bolts may be loose, allowing the brake caliper to separate and contact the wheel rim."
+    },
+    {
+      "id": "21V846000",
+      "title": "Forward collision avoidance ›  sensing system ›  camera",
+      "component": "FORWARD COLLISION AVOIDANCE: SENSING SYSTEM: CAMERA",
+      "reportedOn": "2021-10-29",
+      "summary": "Tesla, Inc. (Tesla) is recalling certain 2017-2021 Model S, Model 3, Model X, and 2020-2021 Model Y vehicles operating software version 2021.36.5.2.  A communication error may cause false forward-collision warning (FCW) or unexpected activation of the automatic emergency brake (AEB) system."
+    }
+  ]
+}
