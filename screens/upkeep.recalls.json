@@ -4,13 +4,16 @@
   "permission": "upkeep:read",
   "params": {
     "make": {
-      "type": "text"
+      "type": "text",
+      "example": "Ford"
     },
     "model": {
-      "type": "text"
+      "type": "text",
+      "example": "F-150"
     },
     "year": {
-      "type": "number"
+      "type": "number",
+      "example": "2013"
     }
   },
   "query": "query ($make: String, $model: String, $year: Int) { recallsFor(make: $make, model: $model, year: $year, first: 10) { id title component reportedOn summary recorded } }",
@@ -109,7 +112,8 @@
             "$bindState": "/form/year"
           },
           "min": 1950,
-          "max": 2030
+          "max": 2030,
+          "placeholder": "2013"
         }
       },
       "none": {

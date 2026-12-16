@@ -28,7 +28,7 @@ services:
     image: garage-upkeep
     pull_policy: never
     command: node dist/graph/src/server.js
-    environment: { OTEL_EXPORTER_OTLP_ENDPOINT: "http://jaeger:4318", PORT: "5600", IDENTITY_JWKS_URL: "http://identity:5430/jwks.json", UPKEEP_SERVICE_URL: "http://upkeep-service:5610", INTERNAL_SECRET: "${INTERNAL_SECRET:-local-internal-secret}" }
+    environment: { GARAGE_DEBUG: "${GARAGE_DEBUG:-}", GARAGE_DEBUG_MAX: "${GARAGE_DEBUG_MAX:-2000}", OTEL_EXPORTER_OTLP_ENDPOINT: "http://jaeger:4318", PORT: "5600", IDENTITY_JWKS_URL: "http://identity:5430/jwks.json", UPKEEP_SERVICE_URL: "http://upkeep-service:5610", INTERNAL_SECRET: "${INTERNAL_SECRET:-local-internal-secret}" }
     ports: ["127.0.0.1:5600:5600"]
     networks: [default, upkeep-private]
     depends_on: { upkeep-service: { condition: service_healthy } }
